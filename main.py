@@ -45,4 +45,26 @@ def create_course(course: Course):
         "data": new_course
     }
 
+@app.put("/courses/{course_id}")
+def update_course(course_id: int, updated_course: Course):
+    for index, course in enumerate(courses):
+        if course["id"] == course_id:
+            updated_data = {
+                "id": course_id,
+                **updated_course.model_dump(mode="json")
+            }
+
+            courses[index] = updated_data
+
+            return {
+                "success": True,
+                "message": "Course updated successfully",
+                "data": updated_data
+            }
+
+    raise HTTPException(
+        status_code=404,
+        detail="Course not found"
+    )
+
 
