@@ -10,6 +10,7 @@ app = FastAPI(
 
 
 class Course(BaseModel):
+    id: int
     name: str
     instructor: str
     duration: float
