@@ -64,7 +64,7 @@ def update_course(course_id: int, updated_course: Course):
 
     raise HTTPException(
         status_code=404,
-        detail="Course not found"
+        detail="Course not found in database"
     )
 
 
