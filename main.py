@@ -46,7 +46,7 @@ def create_course(course: Course):
     }
 
 @app.put("/courses/{course_id}")
-def update_course(course_id: int, updated_course: Course):
+deff update_course(course_id: int, updated_course: Course):
     for index, course in enumerate(courses):
         if course["id"] == course_id:
             updated_data = {
